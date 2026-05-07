@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>page 2</title>
+
+<style>
+body {
+  margin: 0;
+  background: #020617;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.heart {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 24px;
+}
+
+.container {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.text {
+  max-width: 600px;
+  margin: 20px auto;
+  font-size: 18px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+#typing::after {
+  content: "|";
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.photo {
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 20px #f472b6;
+}
+
+button {
+  margin: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #f472b6;
+  color: white;
+  cursor: pointer;
+}
+
+.love {
+  position: fixed;
+  top: -10px;
+  color: #f472b6;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop id="bgMusic">
+  <source src="akutenang.mp3" type="audio/mp3">
+</audio>
+
+<div class="heart">🤍</div>
+
+<div class="container">
+  <h1>and it turns out it was you🤍</h1>
+
+  <div class="text">
+    <p id="typing"></p>
+  </div>
+
+  <!-- GANTI FOTO -->
+  <img src="foto2.jpg" class="photo">
+
+  <br>
+
+  <button onclick="location.href='page1.html'">⬅ back</button>
+  <button onclick="location.href='page3.html'">next ➤</button>
+</div>
+
+<script>
+let text = `dan setelah semua obrolan itu...
+
+aku mulai sadar
+kalo ada sesuatu yg berubah di diri aku
+
+awalnya aku ngga terlalu mikirin itu..
+aku masih nganggep semuanya biasa
+masih nganggep kalo rasa nyaman ini cuma sementara
+
+tapi semakin lama...
+semuanya malah jadi semakin nyata
+
+aku mulai sadar
+kalo kamu adalah orang pertama
+yg selalu aku cari setiap hari
+
+aku mulai terbiasa cerita ke kamu
+mulai terbiasa nunggu balasan dari kamu
+dan mulai ngerasa ada yg kurang
+kalo sehari aja ngga ngobrol sama kamu
+
+anehnya...
+hal-hal kecil tentang kamu
+mulai gampang banget masuk ke kepala aku
+
+cara kamu ngomong
+cara kamu becanda
+cara kamu marah
+dan bahkan cara kamu manggil aku...
+
+semuanya selalu berhasil bikin aku senyum sendiri
+
+dan dari situ,
+aku mulai bingung sama perasaan aku sendiri
+
+kenapa harus kamu yg selalu kepikiran?
+kenapa harus kamu yg selalu aku tunggu?
+dan kenapa...
+aku jadi seseneng itu cuma karena ngobrol sama kamu?
+
+aku sempat coba nganggep ini biasa aja
+
+aku bilang ke diri aku sendiri
+kalau mungkin aku cuma nyaman
+
+tapi semakin aku coba cuek...
+semakin aku sadar
+kalau perasaan ini ternyata beda
+
+karena nyaman biasanya ngga bikin seseorang kepikiran terus setiap malam
+
+nyaman biasanya ngga bikin seseorang takut kehilangan
+
+dan nyaman...
+ngga akan bikin seseorang jatuh sedalam ini
+
+sampai akhirnya,
+aku berhenti bohong ke diri aku sendiri
+
+aku mulai ngerti semuanya
+
+tentang kenapa aku selalu nunggu kamu
+tentang kenapa aku selalu balik ke kamu
+dan tentang kenapa hati aku selalu tenang
+waktu ngobrol sama kamu
+
+dan dari semua pertanyaan yg ada di kepala aku...
+
+jawabannya ternyata cuma satu
+
+orang yg selama ini bikin aku nyaman...
+orang yg pelan-pelan bikin aku jatuh...
+
+itu adalah kamu, riskaa.`;
+
+let i = 0;
+let speed = 35;
+
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
+
+typeWriter();
+
+for(let i=0;i<12;i++){
+  let love=document.createElement("div");
+  love.innerHTML="🤍";
+  love.className="love";
+  love.style.left=Math.random()*100+"%";
+  love.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(love);
+}
+</script>
+
+</body>
+</html>

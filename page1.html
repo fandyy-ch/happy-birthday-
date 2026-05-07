@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>page 1</title>
+
+<style>
+body {
+  margin: 0;
+  background: #020617;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* love pojok */
+.heart {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 24px;
+}
+
+/* container */
+.container {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* text */
+.text {
+  max-width: 600px;
+  margin: 20px auto;
+  font-size: 18px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+/* cursor typing */
+#typing::after {
+  content: "|";
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* foto */
+.photo {
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 20px #f472b6;
+}
+
+/* tombol */
+button {
+  margin: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #f472b6;
+  color: white;
+  cursor: pointer;
+}
+
+/* love jatuh */
+.love {
+  position: fixed;
+  top: -10px;
+  color: #f472b6;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop id="bgMusic">
+  <source src="akutenang.mp3" type="audio/mp3">
+</audio>
+
+<div class="heart">🤍</div>
+
+<div class="container">
+  <h1>about someone I met🤍</h1>
+
+  <div class="text">
+    <p id="typing"></p>
+  </div>
+
+  <!-- GANTI FOTO DI SINI -->
+  <img src="foto1.jpg" class="photo">
+
+  <br>
+
+  <button onclick="location.href='index.html'">⬅ back</button>
+  <button onclick="location.href='page2.html'">next ➤</button>
+</div>
+
+<script>
+let text = `kadang aku masih suka mikir...
+
+gimana yaa caranya
+dua orang yg awalnya asing
+bisa sampai sejauh ini?
+
+padahal awalnya...
+semuanya terasa biasa aja
+
+aku kenal kamu dari sebuah obrolan sederhana
+ngga ada sesuatu yg spesial waktu itu
+dan ngga ada juga pikiran
+kalo semuanya bakal berubah jadi sebesar sekarang
+
+kita cuma ngobrol seperti biasa
+
+balas pesan
+bercanda random
+dan cerita tentang hal-hal kecil
+yg mungkin kalo dipikir sekarang...
+terlihat sederhana banget
+
+tapi anehnya,
+dari semua obrolan kecil itu...
+aku mulai nyaman sama kamu
+
+pelan-pelan...
+tanpa aku sadar
+
+aku mulai terbiasa nungguin chat dari kamu
+mulai senyum sendiri waktu lihat notif kamu muncul
+dan mulai ngerasa hari aku lebih seru
+kalo ada kamu di dalamnya
+
+aku suka cara kamu ngobrol
+aku suka tingkah random kamu
+dan aku suka gimana kamu bisa bikin obrolan sederhana
+jadi sesuatu yg selalu pengen aku ulang terus
+
+awalnya aku masih nganggep semuanya biasa
+aku pikir rasa nyaman itu bakal hilang sendiri
+
+tapi ternyata ngga.
+
+semakin lama aku kenal kamu...
+semakin aku ngerasa kalo kamu itu beda
+
+beda dari orang-orang yg pernah aku temuin sebelumnya
+
+dan jujur...
+aku ngga pernah nyangka
+kalo seseorang yg awalnya cuma “kenal”
+bisa berubah jadi seseorang
+yg sekarang begitu berarti buat aku
+
+aku masih inget...
+kita sempat hilang kabar beberapa hari
+
+dan waktu itu,
+aku kira semuanya bakal selesai sampai situ aja
+
+aku kira kita bakal kembali jadi dua orang asing
+yg cuma pernah ngobrol sebentar
+
+tapi ternyata...
+
+kamu datang lagi
+
+aku masih inget banget
+waktu kamu chat dan bilang...
+
+"eh ini nomornya masih aktif?"
+
+dan mungkin kamu ngga sadar,
+tapi dari chat sederhana itu...
+semuanya mulai berubah
+
+karena sejak hari itu,
+aku mulai sadar
+
+kalo aku ngga cuma nyaman sama kamu
+
+aku juga mulai takut
+kalo suatu hari nanti kehilangan kamu
+
+dan mungkin...
+semuanya memang dimulai dari sana
+
+dari sebuah chat sederhana
+yang akhirnya berubah
+jadi cerita yg sekarang ngga mau aku lupain`;
+
+let i = 0;
+let speed = 35;
+
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
+
+typeWriter();
+
+/* love jatuh */
+for(let i=0;i<12;i++){
+  let love=document.createElement("div");
+  love.innerHTML="🤍";
+  love.className="love";
+  love.style.left=Math.random()*100+"%";
+  love.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(love);
+}
+</script>
+
+</body>
+</html>

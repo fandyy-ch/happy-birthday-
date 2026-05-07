@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>for riskaa🤍</title>
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle, #1e293b, #020617);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  margin-top: 30vh;
+}
+
+h1 {
+  font-size: 2.5em;
+  animation: fade 2s;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #f472b6;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.heart {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 26px;
+}
+
+/* animasi love jatuh */
+.love {
+  position: fixed;
+  top: -10px;
+  color: #f472b6;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart">🤍</div>
+
+<div class="container">
+  <h1>happy birthday 🎂</h1>
+  <p>pandii punya sesuatuu nihh buatt kamu...</p>
+  <button onclick="location.href='page1.html'">bukaa ➤</button>
+</div>
+
+<script>
+for(let i=0;i<15;i++){
+  let love=document.createElement("div");
+  love.innerHTML="🤍";
+  love.className="love";
+  love.style.left=Math.random()*100+"%";
+  love.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(love);
+}
+</script>
+
+</body>
+</html>
